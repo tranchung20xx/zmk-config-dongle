@@ -22,7 +22,7 @@ properties:
   bitrate-kbps:
     type: int
     default: 2000
-    enum: [250, 1000, 2000]
+    enum: [1000, 2000]
     description: Gazell air datarate in kbps
 
   max-tx-attempts:

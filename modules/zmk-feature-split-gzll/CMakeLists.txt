@@ -12,7 +12,10 @@ if(CONFIG_ZMK_SPLIT_GZLL)
     zephyr_library_sources(src/gzll_peripheral.c)
   endif()
 
-  zephyr_include_directories(src)
+  zephyr_include_directories(
+    src
+    ${CMAKE_SOURCE_DIR}/include
+  )
 
   if(DEFINED ZEPHYR_NRFXLIB_MODULE_DIR)
     zephyr_include_directories(${ZEPHYR_NRFXLIB_MODULE_DIR}/gzll/include)

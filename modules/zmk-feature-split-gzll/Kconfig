@@ -3,6 +3,7 @@ menuconfig ZMK_SPLIT_GZLL
     depends on ZMK_SPLIT && SOC_SERIES_NRF52X
     select GZLL
     select CLOCK_CONTROL_NRF
+    select ZERO_LATENCY_IRQS
     help
       Enable Nordic Gazell Link Layer (nrf_gzll) as the wireless split
       transport between ZMK peripheral halves (Devices) and a central

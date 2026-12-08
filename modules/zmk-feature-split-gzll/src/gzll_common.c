@@ -39,8 +39,6 @@ static nrf_gzll_tx_power_t map_tx_power(int32_t dbm) {
 
 static nrf_gzll_datarate_t map_datarate(int32_t kbps) {
     switch (kbps) {
-    case 250:
-        return NRF_GZLL_DATARATE_250KBIT;
     case 1000:
         return NRF_GZLL_DATARATE_1MBIT;
     case 2000:
