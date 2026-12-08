@@ -86,10 +86,7 @@ bool zmk_gzll_configure_from_dt(void) {
     }
 
     uint32_t max_attempts = DT_PROP_OR(GZLL_NODE, max_tx_attempts, CONFIG_ZMK_SPLIT_GZLL_MAX_TX_ATTEMPTS);
-    if (!nrf_gzll_set_max_tx_attempts(max_attempts)) {
-        LOG_ERR("Failed to set max TX attempts");
-        return false;
-    }
+    nrf_gzll_set_max_tx_attempts(max_attempts);
 
     DT_FOREACH_CHILD(DT_CHILD(GZLL_NODE, peripherals), CONFIGURE_PERIPHERAL_PIPE);
 
