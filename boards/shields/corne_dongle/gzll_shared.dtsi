@@ -1,0 +1,22 @@
+/ {
+    gzll_link {
+        compatible = "zmk,split-gzll";
+        base-address = [D2 4B A7 6E];
+        channels = <4 12 24 38 52 64 76>;
+        tx-power-dbm = <8>;
+        bitrate-kbps = <2000>;
+        max-tx-attempts = <15>;
+        peripheral-timeout-ms = <5000>;
+
+        peripherals {
+            left: peripheral_left {
+                pipe = <1>;
+                prefix = <0x93>;
+            };
+            right: peripheral_right {
+                pipe = <2>;
+                prefix = <0x6D>;
+            };
+        };
+    };
+};

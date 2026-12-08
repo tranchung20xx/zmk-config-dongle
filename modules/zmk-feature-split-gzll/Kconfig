@@ -1,0 +1,38 @@
+menuconfig ZMK_SPLIT_GZLL
+    bool "Enable Nordic Gazell (GZLL) split keyboard transport"
+    depends on ZMK_SPLIT && SOC_SERIES_NRF52X
+    select GZLL
+    select CLOCK_CONTROL_NRF
+    help
+      Enable Nordic Gazell Link Layer (nrf_gzll) as the wireless split
+      transport between ZMK peripheral halves (Devices) and a central
+      dongle (Host).
+
+if ZMK_SPLIT_GZLL
+
+config ZMK_SPLIT_GZLL_RX_QUEUE_SIZE
+    int "Gazell central RX message queue depth"
+    default 32
+    range 8 128
+
+config ZMK_SPLIT_GZLL_MAX_TX_ATTEMPTS
+    int "Default max TX attempts per packet when not set in Devicetree"
+    default 15
+    range 1 255
+
+config ZMK_SPLIT_GZLL_PERIPHERAL_TIMEOUT_MS
+    int "Peripheral inactivity timeout in ms"
+    default 5000
+    range 500 60000
+
+config ZMK_SPLIT_GZLL_TIMER_INSTANCE
+    int "nRF TIMER instance reserved exclusively for Gazell"
+    default 2
+    range 1 4
+
+config ZMK_SPLIT_GZLL_SWI_INSTANCE
+    int "nRF SWI/EGU instance reserved exclusively for Gazell"
+    default 1
+    range 0 5
+
+endif # ZMK_SPLIT_GZLL

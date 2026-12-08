@@ -2,18 +2,16 @@ manifest:
   remotes:
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
-    # Additional modules containing boards/shields/custom code can be listed here as well
-    # See https://docs.zephyrproject.org/3.2.0/develop/west/manifest.html#projects
-    - name: damex
-      url-base: https://github.com/damex
+    - name: nrfconnect
+      url-base: https://github.com/nrfconnect
   projects:
     - name: zmk
       remote: zmkfirmware
       revision: main
       import: app/west.yml
-    - name: zmk-feature-split-esb
-      remote: damex
-      revision: main
-      import: true
+    - name: sdk-nrfxlib
+      remote: nrfconnect
+      revision: v2.7.0
+      path: modules/lib/nrfxlib
   self:
     path: config

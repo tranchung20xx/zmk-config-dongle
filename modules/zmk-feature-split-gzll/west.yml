@@ -1,0 +1,9 @@
+manifest:
+  remotes:
+    - name: nrfconnect
+      url-base: https://github.com/nrfconnect
+  projects:
+    - name: sdk-nrfxlib
+      remote: nrfconnect
+      revision: v2.7.0
+      path: modules/lib/nrfxlib

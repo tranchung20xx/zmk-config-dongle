@@ -4,10 +4,10 @@
  * SPDX-License-Identifier: MIT
  */
 
-#include "corne_esb.dtsi"
+#include "corne_gzll.dtsi"
 
-#include "esb_shared.dtsi"
-/ { chosen { zmk,esb-self = &left; }; };
+#include "gzll_shared.dtsi"
+/ { chosen { zmk,gzll-self = &left; }; };
 
 &kscan0 {
     col-gpios

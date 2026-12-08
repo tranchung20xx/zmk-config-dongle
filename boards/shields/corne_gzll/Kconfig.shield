@@ -1,0 +1,5 @@
+config SHIELD_CORNE_GZLL_LEFT
+    def_bool $(shields_list_contains,corne_gzll_left)
+
+config SHIELD_CORNE_GZLL_RIGHT
+    def_bool $(shields_list_contains,corne_gzll_right)

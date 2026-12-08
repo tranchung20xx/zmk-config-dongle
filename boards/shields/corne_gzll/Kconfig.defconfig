@@ -1,0 +1,6 @@
+if SHIELD_CORNE_GZLL_LEFT || SHIELD_CORNE_GZLL_RIGHT
+
+config ZMK_KEYBOARD_NAME
+    default "Corne"
+
+endif

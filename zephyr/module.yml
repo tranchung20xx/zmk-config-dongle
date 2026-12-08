@@ -1,3 +1,6 @@
 build:
+  cmake: modules/zmk-feature-split-gzll
+  kconfig: modules/zmk-feature-split-gzll/Kconfig
   settings:
     board_root: .
+    dts_root: modules/zmk-feature-split-gzll

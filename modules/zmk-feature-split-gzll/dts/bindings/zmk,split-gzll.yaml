@@ -1,0 +1,50 @@
+description: Nordic Gazell (GZLL) split keyboard link configuration
+
+compatible: "zmk,split-gzll"
+
+properties:
+  base-address:
+    type: uint8-array
+    required: true
+    description: 4-byte shared Gazell base address (used for Pipes 1-7)
+
+  channels:
+    type: array
+    required: true
+    description: Frequency-hopping RF channel table (values 0-80, 2400+ch MHz)
+
+  tx-power-dbm:
+    type: int
+    default: 8
+    enum: [-40, -20, -16, -12, -8, -4, 0, 4, 8]
+    description: Radio TX output power in dBm
+
+  bitrate-kbps:
+    type: int
+    default: 2000
+    enum: [250, 1000, 2000]
+    description: Gazell air datarate in kbps
+
+  max-tx-attempts:
+    type: int
+    default: 15
+    description: Maximum transmission attempts per packet before tx_failed
+
+  peripheral-timeout-ms:
+    type: int
+    default: 5000
+    description: Timeout in ms before central considers a peripheral disconnected
+
+child-binding:
+  description: Container for Gazell peripheral node definitions
+  child-binding:
+    description: Individual Gazell peripheral (keyboard half) definition
+    properties:
+      pipe:
+        type: int
+        required: true
+        description: Gazell pipe index (1-7 recommended; Pipe 0 uses base_address_0)
+      prefix:
+        type: int
+        required: true
+        description: Unique 1-byte address prefix for this peripheral's pipe
