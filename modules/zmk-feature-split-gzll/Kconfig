@@ -4,6 +4,7 @@ menuconfig ZMK_SPLIT_GZLL
     select GZLL
     select CLOCK_CONTROL_NRF
     select ZERO_LATENCY_IRQS
+    select NRFX_PPI
     help
       Enable Nordic Gazell Link Layer (nrf_gzll) as the wireless split
       transport between ZMK peripheral halves (Devices) and a central
