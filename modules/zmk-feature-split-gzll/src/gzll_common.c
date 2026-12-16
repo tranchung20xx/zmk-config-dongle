@@ -76,8 +76,11 @@ bool zmk_gzll_configure_from_dt(void) {
     }
 
     if (!nrf_gzll_set_tx_power(map_tx_power(DT_PROP(GZLL_NODE, tx_power_dbm)))) {
-        LOG_ERR("Failed to set Gazell TX power");
-        return false;
+        LOG_WRN("Failed to set Gazell TX power, falling back to 4 dBm");
+        if (!nrf_gzll_set_tx_power(NRF_GZLL_TX_POWER_4_DBM)) {
+            LOG_ERR("Failed to set Gazell TX power");
+            return false;
+        }
     }
 
     if (!nrf_gzll_set_datarate(map_datarate(DT_PROP(GZLL_NODE, bitrate_kbps)))) {
