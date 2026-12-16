@@ -2,12 +2,15 @@
 include:
   - board: nice_nano//zmk
     shield: corne_dongle
+    snippet: zmk-usb-logging
     artifact-name: corne_gzll_dongle
   - board: nice_nano//zmk
     shield: corne_gzll_left
+    snippet: zmk-usb-logging
     artifact-name: corne_gzll_left
   - board: nice_nano//zmk
     shield: corne_gzll_right
+    snippet: zmk-usb-logging
     artifact-name: corne_gzll_right
   - board: nice_nano//zmk
     shield: settings_reset
