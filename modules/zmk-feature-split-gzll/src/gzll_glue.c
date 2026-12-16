@@ -29,8 +29,8 @@ __typeof__(nrf_gzll_ppi_eep1) nrf_gzll_ppi_eep1 = (__typeof__(nrf_gzll_ppi_eep1)
 __typeof__(nrf_gzll_ppi_tep1) nrf_gzll_ppi_tep1 = (__typeof__(nrf_gzll_ppi_tep1))&NRF_PPI->CH[GZLL_PPI_CH1].TEP;
 __typeof__(nrf_gzll_ppi_eep2) nrf_gzll_ppi_eep2 = (__typeof__(nrf_gzll_ppi_eep2))&NRF_PPI->CH[GZLL_PPI_CH2].EEP;
 __typeof__(nrf_gzll_ppi_tep2) nrf_gzll_ppi_tep2 = (__typeof__(nrf_gzll_ppi_tep2))&NRF_PPI->CH[GZLL_PPI_CH2].TEP;
-const uint32_t nrf_gzll_ppi_chen_msk_0_and_1 = (1UL << GZLL_PPI_CH0) | (1UL << GZLL_PPI_CH1);
-const uint32_t nrf_gzll_ppi_chen_msk_2 = (1UL << GZLL_PPI_CH2);
+__typeof__(nrf_gzll_ppi_chen_msk_0_and_1) nrf_gzll_ppi_chen_msk_0_and_1 = (1UL << GZLL_PPI_CH0) | (1UL << GZLL_PPI_CH1);
+__typeof__(nrf_gzll_ppi_chen_msk_2) nrf_gzll_ppi_chen_msk_2 = (1UL << GZLL_PPI_CH2);
 
 void nrf_gzll_request_xosc(void) {
     /* HFCLK is started in gzll_glue_init() and kept active */
