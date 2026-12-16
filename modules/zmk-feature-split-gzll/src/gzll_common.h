@@ -2,6 +2,7 @@
 
 #include <stdbool.h>
 #include <stdint.h>
+#include <zephyr/toolchain.h>
 
 #define ZMK_GZLL_PKT_MAGIC 0x47 /* 'G' */
 
